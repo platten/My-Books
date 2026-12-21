@@ -49,20 +49,47 @@ struct MyBooksApp: App {
     }
 
     private static func isCloudKitAvailable(_ identifier: String) -> Bool {
-        let semaphore = DispatchSemaphore(value: 0)
-        var available = false
-        CKContainer(identifier: identifier).accountStatus { status, _ in
-            available = (status == .available)
-            semaphore.signal()
+        // Retry once: on first launch after install, iCloud may not be
+        // ready yet and a single short check would lock the app into
+        // local-only storage for the whole install.
+        for _ in 0..<2 {
+            let semaphore = DispatchSemaphore(value: 0)
+            var available = false
+            CKContainer(identifier: identifier).accountStatus { status, _ in
+                available = (status == .available)
+                semaphore.signal()
+            }
+            if semaphore.wait(timeout: .now() + 10) == .success, available {
+                return true
+            }
         }
-        _ = semaphore.wait(timeout: .now() + 3)
-        return available
+        return false
     }
 
     var body: some Scene {
         WindowGroup {
-            RootTabView()
+            SyncFlushView {
+                RootTabView()
+            }
         }
         .modelContainer(container)
+    }
+}
+
+/// Saves pending changes whenever the app becomes active, so CloudKit
+/// exports run on every change and on startup rather than only when
+/// CoreData happens to flush.
+private struct SyncFlushView<Content: View>: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        content()
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active, modelContext.hasChanges {
+                    try? modelContext.save()
+                }
+            }
     }
 }
