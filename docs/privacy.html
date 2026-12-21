@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for MyBook-ISBN: no personal data collection, on-device storage, and only ISBNs sent to book metadata services.">
+  <title>Privacy Policy — MyBook-ISBN</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="./"><span class="colophon" aria-hidden="true"></span>MyBook-ISBN</a>
+    <nav aria-label="Main navigation">
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="support-hero">
+      <p class="eyebrow"><span class="bar" aria-hidden="true"></span> Privacy</p>
+      <h1>Privacy <em>policy</em></h1>
+      <p class="lede">Last updated: December 20, 2026</p>
+      <p class="lede">My Books does not collect, transmit, sell, or share any personal information.</p>
+    </div>
+    <div class="support-layout">
+      <article class="faq" aria-labelledby="policy-title">
+        <p class="eyebrow">01 / The policy</p>
+        <h2 id="policy-title">What we store — and what we don’t</h2>
+        <details open>
+          <summary>What My Books stores</summary>
+          <p>Everything you add to My Books — books in your <strong>Owned</strong> and <strong>Interested in</strong> lists, along with their titles, authors, cover images, and ISBNs — is stored <strong>only on your device</strong> in a local SwiftData database. My Books has no account system, no cloud sync in this version, and no analytics or advertising SDKs.</p>
+          <p>Deleting a book from a list removes it from that list. Deleting the app removes all of its stored data.</p>
+        </details>
+        <details>
+          <summary>What happens when you scan a book</summary>
+          <p>When you scan an ISBN barcode, My Books sends <strong>only the ISBN number</strong> to a public book-metadata service — Open Library first, and Google Books only as a fallback if Open Library has no match — to look up the book’s title, author, cover, and (in Research) description, subjects, and ratings. No name, email address, device identifier, location, or other personal information is ever sent.</p>
+          <p>When you open a book’s Goodreads page, it loads in an embedded Safari view. Goodreads and Safari operate under their own privacy policies, and My Books does not pass any personal information to them — only the ISBN search.</p>
+        </details>
+        <details>
+          <summary>Camera</summary>
+          <p>The camera is used solely to read ISBN barcodes when you tap the camera button. No photos or video are recorded, saved, or uploaded. You can deny or revoke camera access at any time in iOS Settings; the app then shows a “Camera unavailable” state instead of a live preview.</p>
+        </details>
+        <details>
+          <summary>Third-party services</summary>
+          <ul>
+            <li>Open Library (openlibrary.org)</li>
+            <li>Google Books (books.google.com)</li>
+            <li>Goodreads (goodreads.com), opened in an embedded Safari view</li>
+          </ul>
+          <p>Each service receives only the ISBN you scanned, and processes it under its own privacy policy.</p>
+        </details>
+        <details>
+          <summary>Children</summary>
+          <p>My Books does not knowingly collect information from anyone, including children, because it does not collect information at all.</p>
+        </details>
+        <details>
+          <summary>Changes</summary>
+          <p>If this policy changes, the updated version will be posted in this repository and on this page.</p>
+        </details>
+      </article>
+      <aside class="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">02 / Questions</p>
+        <h2 id="contact-title">Contact us</h2>
+        <p>Questions about this policy:</p>
+        <a class="button" href="mailto:pawel.pietkiewicz@gmail.com?subject=MyBook-ISBN%20privacy%20policy">Email us <span aria-hidden="true">↗</span></a>
+        <p class="address"><a href="mailto:pawel.pietkiewicz@gmail.com">pawel.pietkiewicz@gmail.com</a></p>
+        <p>The original Markdown version is kept in the repository: <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>MyBook-ISBN <span aria-hidden="true">·</span> © 2026 platten</p>
+    <nav aria-label="Footer navigation">
+      <a href="./">Home</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/platten/My-Books/blob/main/LICENSE">MIT License</a>
+    </nav>
+  </footer>
+</body>
+</html>
