@@ -3,13 +3,14 @@ import SwiftData
 
 @Model
 final class Book {
-    var isbn: String
-    var title: String
-    var author: String
+    // Defaults on every property are required for CloudKit-backed stores.
+    var isbn: String = ""
+    var title: String = ""
+    var author: String = ""
     var coverURL: URL?
-    var status: LibraryStatus
-    var source: String
-    var fetchedAt: Date
+    var status: LibraryStatus = LibraryStatus.owned
+    var source: String = "Open Library"
+    var fetchedAt: Date = Date.now
 
     init(
         isbn: String,

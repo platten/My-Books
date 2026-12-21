@@ -6,7 +6,7 @@ My Books does not collect, transmit, sell, or share any personal information.
 
 ## What My Books stores
 
-Everything you add to My Books — books in your **Owned** and **Interested in** lists, along with their titles, authors, cover images, and ISBNs — is stored **only on your device** in a local SwiftData database. My Books has no account system, no cloud sync in this version, and no analytics or advertising SDKs.
+Everything you add to My Books — books in your **Owned** and **Interested in** lists, along with their titles, authors, cover images, and ISBNs — is stored in a database on your device. If you are signed into iCloud, that database also syncs to a **private CloudKit database in your own iCloud account** (`iCloud.com.platten.my-books`), so your lists follow you across your devices and are backed up with iCloud. That data stays in your account — it is never accessible to the developer of My Books. My Books has no account system of its own and no analytics or advertising SDKs.
 
 Deleting a book from a list removes it from that list. Deleting the app removes all of its stored data.
 

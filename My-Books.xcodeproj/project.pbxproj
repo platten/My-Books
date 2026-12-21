@@ -84,6 +84,7 @@
 		BCAD47BDEC5DDD2CF2DB16A9 /* MyBooksApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyBooksApp.swift; sourceTree = "<group>"; };
 		C1835680213BF02F0A961E08 /* BookMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookMetadata.swift; sourceTree = "<group>"; };
 		C3F7A063318EB7463107C0DF /* GoodreadsLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoodreadsLinkTests.swift; sourceTree = "<group>"; };
+		C4F1A505A94B239E011161B5 /* My-Books.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "My-Books.entitlements"; sourceTree = "<group>"; };
 		C86482FE6E9C7EDA3D157839 /* BookRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookRowView.swift; sourceTree = "<group>"; };
 		D234E2ABB88B42C6BD70E668 /* ISBNValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISBNValidatorTests.swift; sourceTree = "<group>"; };
 		E05D2A2DC4178A005F5A2F3E /* BookListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListView.swift; sourceTree = "<group>"; };
@@ -127,6 +128,7 @@
 			children = (
 				456B67405EB9E6FF82D69748 /* Assets.xcassets */,
 				8028B38CE6D08D3124CF89B7 /* Info.plist */,
+				C4F1A505A94B239E011161B5 /* My-Books.entitlements */,
 				BCAD47BDEC5DDD2CF2DB16A9 /* MyBooksApp.swift */,
 				5427F346614E87B8DB04595B /* Models */,
 				770B70719DCCD78C4DAAF410 /* Scanner */,
@@ -379,6 +381,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "My-Books/My-Books.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "My-Books/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -426,7 +429,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -455,6 +458,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "My-Books/My-Books.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "My-Books/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -553,7 +557,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
