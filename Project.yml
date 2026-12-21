@@ -1,0 +1,39 @@
+name: My-Books
+options:
+  bundleIdPrefix: com.platten
+  deploymentTarget:
+    iOS: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.4"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGNING_ALLOWED: NO
+targets:
+  My-Books:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.platten.my-books
+    sources:
+      - path: My-Books
+    info:
+      path: My-Books/Info.plist
+      properties:
+        CFBundleDisplayName: My Books
+        LSRequiresIPhoneOS: true
+        NSCameraUsageDescription: Scan book ISBN barcodes to add them to your library.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+  MyBooksTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MyBooksTests
+    dependencies:
+      - target: My-Books
+    settings:
+      base:
+        SWIFT_VERSION: "6.4"
