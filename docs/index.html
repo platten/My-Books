@@ -3,74 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Books — Support</title>
+<title>My Books — ISBN Scanner for iOS</title>
+<meta name="description" content="My Books is an iOS 27 app for scanning book ISBN barcodes. Three tabs: Owned, Interested in, and Research. Local storage, no accounts, no data collection.">
 <style>
-  :root { --accent:#0a84ff; --ink:#16202e; --muted:#5b6b82; --card:#fff; --bg:#f4f6fa; --border:#e3e8f0; }
+  :root { --accent:#0a84ff; --ink:#16202e; --muted:#5b6b82; --card:#fff; --bg:#f4f6fa; --border:#e3e8f0; --grad:linear-gradient(135deg,#f59e0b,#ef4444); }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
-  header { background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; padding:56px 20px 40px; text-align:center; }
-  header h1 { margin:0 0 6px; font-size:34px; }
-  header p { margin:0; opacity:.92; }
-  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
-  section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:16px; }
-  h2 { margin:0 0 10px; font-size:20px; }
-  h3 { margin:18px 0 4px; font-size:16px; }
+  header { background:var(--grad); color:#fff; padding:64px 20px 48px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:42px; }
+  header p { margin:0 auto; max-width:560px; opacity:.95; font-size:18px; }
+  nav { text-align:center; padding:18px 20px 0; }
+  nav a { color:var(--accent); text-decoration:none; font-weight:600; margin:0 12px; }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px 26px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:22px; }
   p, li { color:var(--muted); }
   a { color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; font-size:14px; }
+  .shots { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; padding:8px 0 4px; }
+  .shots figure { margin:0; }
+  .shots img { width:220px; border-radius:24px; border:1px solid var(--border); box-shadow:0 12px 28px rgba(20,40,80,.12); }
+  .shots figcaption { text-align:center; color:var(--muted); font-size:13px; margin-top:8px; }
   .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:12px 22px; border-radius:12px; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:0 20px 40px; }
+  footer a { color:var(--muted); }
 </style>
 </head>
 <body>
 <header>
-  <h1>My Books — Support</h1>
-  <p>Scan an ISBN. Build your library. Research before you buy.</p>
+  <h1>My Books</h1>
+  <p>Point your phone at a barcode. Build your library. Research before you buy.</p>
 </header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="support.html">Support</a>
+  <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">Privacy Policy</a>
+  <a href="https://github.com/platten/My-Books">Source</a>
+</nav>
 <main>
   <section>
-    <h2>Contact</h2>
-    <p>Questions, bug reports, or feature requests — email <a href="mailto:pawel.pietkiewicz@gmail.com">pawel.pietkiewicz@gmail.com</a> and include your iPhone model, iOS version, and the ISBN if a lookup went wrong.</p>
-    <p><a class="cta" href="mailto:pawel.pietkiewicz@gmail.com?subject=My%20Books%20support">Email support</a></p>
+    <h2>Three tabs, one camera button</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>📚 Owned</h3>
+        <p>Every book on your shelf. Scan a barcode to add it; swipe to remove.</p>
+      </div>
+      <div class="card">
+        <h3>🔖 Interested in</h3>
+        <p>Books you plan to buy. Same scan-to-add flow, kept separate from what you own.</p>
+      </div>
+      <div class="card">
+        <h3>🔍 Research</h3>
+        <p>Scan a book you're holding to see its description, ratings, and subjects — and open its Goodreads page. Nothing is saved.</p>
+      </div>
+    </div>
   </section>
 
   <section>
     <h2>How it works</h2>
-    <ul>
-      <li><strong>Owned</strong> — books you own. Scan to add, swipe a book to remove it.</li>
-      <li><strong>Interested in</strong> — books you plan to buy. Same scan-to-add flow.</li>
-      <li><strong>Research</strong> — scan to see a description, ratings, and subjects, then open the Goodreads page. Research results are never saved.</li>
-    </ul>
-    <p>Tapping a book in Owned or Interested in opens its Goodreads page in an embedded browser.</p>
+    <p>The camera reads ISBN barcodes (ISBN-10 and ISBN-13). Book data comes from <strong>Open Library</strong> with <strong>Google Books</strong> as fallback, and Goodreads opens in an embedded browser. You can also add books manually — by ISBN, or by title and author matched via Google Books.</p>
+    <p>Your library is stored <strong>only on your device</strong>. No accounts, no analytics, no advertising SDKs, and no data collection — see the <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">privacy policy</a>.</p>
   </section>
 
   <section>
-    <h2>Frequently asked questions</h2>
-
-    <h3>The camera isn't showing / "Camera unavailable"</h3>
-    <p>Allow camera access in iOS Settings → My Books → Camera, then reopen the app. My Books only uses the camera to read ISBN barcodes — nothing is recorded or uploaded.</p>
-
-    <h3>A scan found no book</h3>
-    <p>Lookups use Open Library (Google Books as fallback) over the internet. Check your connection and try again. Some ISBNs — especially new or obscure editions — simply aren't in those databases yet; the Goodreads search still works from Research.</p>
-
-    <h3>Can I edit a book I already added?</h3>
-    <p>Not yet. Swipe to remove it, then scan it again to re-add. Manual entry is planned for a future version.</p>
-
-    <h3>Is my library synced to iCloud?</h3>
-    <p>Not in this version. Your library is stored only on this device. If you delete the app, your library is deleted with it.</p>
-
-    <h3>Does My Books collect my data?</h3>
-    <p>No. See the <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">privacy policy</a> — the only thing sent anywhere is the ISBN you scan, to look up book metadata.</p>
-
-    <h3>Which iOS versions are supported?</h3>
-    <p>My Books requires iOS 27 or later.</p>
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure>
+        <img src="img/iphone-17.png" alt="My Books on iPhone — Owned tab">
+        <figcaption>iPhone</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ipad-11.png" alt="My Books on iPad — Owned tab">
+        <figcaption>iPad</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section>
-    <h2>More</h2>
-    <p>Source code: <a href="https://github.com/platten/My-Books">github.com/platten/My-Books</a></p>
-    <p>Privacy policy: <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">PRIVACY.md</a></p>
+    <h2>Get help</h2>
+    <p>Questions or a lookup that didn't work? Head to the <a href="support.html">support page</a> for FAQs and contact details.</p>
+    <p><a class="cta" href="support.html">Go to Support</a></p>
   </section>
 </main>
-<footer>My Books · © 2026 platten</footer>
+<footer>
+  My Books · © 2026 platten · <a href="https://github.com/platten/My-Books/blob/main/LICENSE">MIT License</a> ·
+  <a href="https://github.com/platten/My-Books/blob/main/PRIVACY.md">Privacy Policy</a> ·
+  <a href="support.html">Support</a>
+</footer>
 </body>
 </html>
