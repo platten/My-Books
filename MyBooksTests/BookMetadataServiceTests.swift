@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import My_Books
 
-private final class StubURLProtocol: URLProtocol {
+final class StubURLProtocol: URLProtocol {
     nonisolated(unsafe) static var stubs: [String: Data] = [:]
 
     override class func canInit(with request: URLRequest) -> Bool { true }

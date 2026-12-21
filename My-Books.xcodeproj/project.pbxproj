@@ -12,11 +12,13 @@
 		0AA15D19208E7DE1FE408CEB /* OpenLibraryMetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121E77CCCB11E7F98AE13D64 /* OpenLibraryMetadataService.swift */; };
 		0BD7237C303780EB0DCCA303 /* ISBNValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D234E2ABB88B42C6BD70E668 /* ISBNValidatorTests.swift */; };
 		0BEB492F79D27CD88C6E5725 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2BBA05A739980280D84DD10 /* JSONValue.swift */; };
+		103F94B56030DBCB37E00A0A /* BookSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C9C20B727E2776B70C373C /* BookSearchTests.swift */; };
 		24F4328ED217BDCA81AD76E2 /* BookRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C86482FE6E9C7EDA3D157839 /* BookRowView.swift */; };
 		37557B691A5FA7CBDD02938A /* GoogleBooksMetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE94B78A98AA9A8BB575075 /* GoogleBooksMetadataService.swift */; };
 		37FCA551E755EAABDF5F5A40 /* Book.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20843981F0587929E2716717 /* Book.swift */; };
 		3B0216A3E364C590BBD615CE /* ResearchDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD768CECB314EBA9F2433068 /* ResearchDetailView.swift */; };
 		3EA0913F0E33EE5C7D880903 /* CompositeMetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B23034DF3D4C7D7E9DF6F3 /* CompositeMetadataService.swift */; };
+		4490F38C2F1FE98FF69372EC /* AddBookConfirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41903448F81342CFC1A6ED5F /* AddBookConfirmationView.swift */; };
 		45BA3F61F9227CFCB1E8F4AA /* ScanDestinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C832EB8616A1355E9274B /* ScanDestinationView.swift */; };
 		4FE9A4C1C2E46498982BA1DF /* LibraryDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205BBD084EA10BCFCFAFB6BE /* LibraryDestination.swift */; };
 		5032D38F7A17E3A9FCFF4DF8 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8048732A38F4D844E5750905 /* RootTabView.swift */; };
@@ -31,6 +33,7 @@
 		B0CC7DE0D85415BFB10982FE /* LibraryStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0717D96DB67241C1E0D9101B /* LibraryStatus.swift */; };
 		BCF92D7D66AC14818B54DAB2 /* BookMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1835680213BF02F0A961E08 /* BookMetadata.swift */; };
 		C280751A3C7AB801561DD53E /* MyBooksApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD47BDEC5DDD2CF2DB16A9 /* MyBooksApp.swift */; };
+		DC36100391B746145AA51A50 /* ManualAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956B14DE1074D65603BDD51C /* ManualAddView.swift */; };
 		DFB26B1EC073E3902F8101F0 /* BookMetadataServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C47A2FB68B74A897E9B8C5B /* BookMetadataServiceTests.swift */; };
 		EC070E32B0F85FCE99BE2CBA /* ISBNValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B43734E968495011BFC357 /* ISBNValidator.swift */; };
 /* End PBXBuildFile section */
@@ -50,11 +53,13 @@
 		0717D96DB67241C1E0D9101B /* LibraryStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStatus.swift; sourceTree = "<group>"; };
 		0B9562A636AD35D9D9B858A3 /* MyBooksTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MyBooksTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		121E77CCCB11E7F98AE13D64 /* OpenLibraryMetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenLibraryMetadataService.swift; sourceTree = "<group>"; };
+		18C9C20B727E2776B70C373C /* BookSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSearchTests.swift; sourceTree = "<group>"; };
 		205BBD084EA10BCFCFAFB6BE /* LibraryDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryDestination.swift; sourceTree = "<group>"; };
 		20843981F0587929E2716717 /* Book.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Book.swift; sourceTree = "<group>"; };
 		26B23034DF3D4C7D7E9DF6F3 /* CompositeMetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeMetadataService.swift; sourceTree = "<group>"; };
 		38B43734E968495011BFC357 /* ISBNValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISBNValidator.swift; sourceTree = "<group>"; };
 		3C47A2FB68B74A897E9B8C5B /* BookMetadataServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookMetadataServiceTests.swift; sourceTree = "<group>"; };
+		41903448F81342CFC1A6ED5F /* AddBookConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookConfirmationView.swift; sourceTree = "<group>"; };
 		456B67405EB9E6FF82D69748 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4AE94B78A98AA9A8BB575075 /* GoogleBooksMetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleBooksMetadataService.swift; sourceTree = "<group>"; };
 		698F3C25197ACB672D3C6254 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
@@ -62,6 +67,7 @@
 		8028B38CE6D08D3124CF89B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8048732A38F4D844E5750905 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		900E431D9219D725CF82ECD2 /* GoodreadsLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoodreadsLink.swift; sourceTree = "<group>"; };
+		956B14DE1074D65603BDD51C /* ManualAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualAddView.swift; sourceTree = "<group>"; };
 		A2BBA05A739980280D84DD10 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
 		A3C6824DC214C35259567C17 /* My-Books.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "My-Books.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9CA58BBAC1F057F52AE26FC /* ResearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchView.swift; sourceTree = "<group>"; };
@@ -123,9 +129,11 @@
 		5F217466912D8BA3B4911789 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				41903448F81342CFC1A6ED5F /* AddBookConfirmationView.swift */,
 				E05D2A2DC4178A005F5A2F3E /* BookListView.swift */,
 				C86482FE6E9C7EDA3D157839 /* BookRowView.swift */,
 				EDF7FBF7F91CC2EEA6AD56F6 /* GoodreadsWebView.swift */,
+				956B14DE1074D65603BDD51C /* ManualAddView.swift */,
 				FD768CECB314EBA9F2433068 /* ResearchDetailView.swift */,
 				B9CA58BBAC1F057F52AE26FC /* ResearchView.swift */,
 				8048732A38F4D844E5750905 /* RootTabView.swift */,
@@ -147,6 +155,7 @@
 			isa = PBXGroup;
 			children = (
 				3C47A2FB68B74A897E9B8C5B /* BookMetadataServiceTests.swift */,
+				18C9C20B727E2776B70C373C /* BookSearchTests.swift */,
 				0683D83E90CBA169DDEE9FF4 /* BookStoreTests.swift */,
 				C3F7A063318EB7463107C0DF /* GoodreadsLinkTests.swift */,
 				D234E2ABB88B42C6BD70E668 /* ISBNValidatorTests.swift */,
@@ -261,6 +270,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4490F38C2F1FE98FF69372EC /* AddBookConfirmationView.swift in Sources */,
 				AED59F267BB7EC4280391326 /* BarcodeScannerView.swift in Sources */,
 				37FCA551E755EAABDF5F5A40 /* Book.swift in Sources */,
 				887440EBFFAC368E25E5585C /* BookListView.swift in Sources */,
@@ -275,6 +285,7 @@
 				0BEB492F79D27CD88C6E5725 /* JSONValue.swift in Sources */,
 				4FE9A4C1C2E46498982BA1DF /* LibraryDestination.swift in Sources */,
 				B0CC7DE0D85415BFB10982FE /* LibraryStatus.swift in Sources */,
+				DC36100391B746145AA51A50 /* ManualAddView.swift in Sources */,
 				C280751A3C7AB801561DD53E /* MyBooksApp.swift in Sources */,
 				0AA15D19208E7DE1FE408CEB /* OpenLibraryMetadataService.swift in Sources */,
 				3B0216A3E364C590BBD615CE /* ResearchDetailView.swift in Sources */,
@@ -290,6 +301,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DFB26B1EC073E3902F8101F0 /* BookMetadataServiceTests.swift in Sources */,
+				103F94B56030DBCB37E00A0A /* BookSearchTests.swift in Sources */,
 				5C41C3CFC027BA19C5EACBA9 /* BookStoreTests.swift in Sources */,
 				6988BBC33DE066EC412DF25C /* GoodreadsLinkTests.swift in Sources */,
 				0BD7237C303780EB0DCCA303 /* ISBNValidatorTests.swift in Sources */,

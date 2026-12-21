@@ -20,4 +20,16 @@ struct CompositeMetadataService: BookMetadataProviding {
             return try await fallback.metadata(forISBN: isbn)
         }
     }
+
+    /// Title/author search is Google Books first (per manual-entry spec),
+    /// falling back to Open Library when Google returns nothing usable.
+    func search(title: String, author: String?) async throws -> [BookMetadata] {
+        do {
+            let results = try await fallback.search(title: title, author: author)
+            if !results.isEmpty { return results }
+            throw MetadataError.notFound
+        } catch {
+            return try await primary.search(title: title, author: author)
+        }
+    }
 }

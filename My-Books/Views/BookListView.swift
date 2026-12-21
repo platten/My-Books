@@ -7,6 +7,7 @@ struct BookListView: View {
     @Query(sort: \Book.title) private var allBooks: [Book]
     @State private var pendingDelete: Book?
     @State private var selectedISBN: SelectedISBN?
+    @State private var showManualAdd = false
 
     private var books: [Book] {
         allBooks.filter { $0.status == status }
@@ -43,8 +44,17 @@ struct BookListView: View {
                 }
             }
             .navigationTitle(status.displayName)
-        }
-        .sheet(item: $selectedISBN) { item in
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Add Manually", systemImage: "square.and.pencil") {
+                        showManualAdd = true
+                    }
+                }
+            }
+            .sheet(isPresented: $showManualAdd) {
+                ManualAddView(status: status)
+            }
+            .sheet(item: $selectedISBN) { item in
             if let url = GoodreadsLink.url(forISBN: item.value) {
                 GoodreadsWebView(url: url)
                     .ignoresSafeArea()
@@ -52,6 +62,7 @@ struct BookListView: View {
                 ContentUnavailableView("No Goodreads page", systemImage: "book.closed",
                     description: Text("That ISBN isn't valid, so no Goodreads search can be opened."))
             }
+        }
         }
         .confirmationDialog("Remove \(pendingDelete?.title ?? "this book")?", isPresented: Binding(
             get: { pendingDelete != nil },
