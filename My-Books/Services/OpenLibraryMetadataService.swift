@@ -63,13 +63,7 @@ struct OpenLibraryMetadataService: BookMetadataProviding {
         guard let url = components.url else { throw MetadataError.invalidResponse }
         let data: Data
         do {
-            var request = URLRequest(url: url)
-            request.timeoutInterval = 20
-            let (responseData, response) = try await session.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-                throw MetadataError.transport("Open Library returned an error.")
-            }
-            data = responseData
+            data = try await Self.fetchData(from: url, using: session)
         } catch let error as MetadataError {
             throw error
         } catch {
@@ -77,13 +71,13 @@ struct OpenLibraryMetadataService: BookMetadataProviding {
         }
         let root = try JSONValue.object(data)
         guard let docs = root["docs"] as? [[String: Any]] else { return [] }
-        return docs.compactMap { doc in
+        var results = docs.compactMap { doc -> BookMetadata? in
             guard let title = JSONValue.string(doc["title"]) else { return nil }
-            let isbn = JSONValue.strings(doc["isbn"]).first ?? ""
             return BookMetadata(
-                isbn: isbn,
+                isbn: JSONValue.strings(doc["isbn"]).first ?? "",
                 title: title,
-                author: JSONValue.strings(doc["authors"]).first ?? "Unknown author",
+        author: JSONValue.strings(doc["author_name"]).first
+            ?? JSONValue.strings(doc["authors"]).first ?? "Unknown author",
                 coverURL: JSONValue.int(doc["cover_i"]).flatMap {
                     URL(string: "https://covers.openlibrary.org/b/id/\($0)-L.jpg")
                 },
@@ -92,5 +86,61 @@ struct OpenLibraryMetadataService: BookMetadataProviding {
                 source: "Open Library"
             )
         }
+        // search.json rarely includes ISBNs; enrich results that lack one
+        // from the work's editions so duplicate/Goodreads links keep working.
+        await withTaskGroup(of: (Int, String?).self) { group in
+            for (index, result) in results.enumerated() where result.isbn.isEmpty {
+                guard let key = docs[index]["key"] as? String, key.hasPrefix("/works/") else { continue }
+                group.addTask {
+                    (index, await self.isbnForWork(key))
+                }
+            }
+            for await (index, isbn) in group {
+                guard let isbn, !isbn.isEmpty else { continue }
+                var result = results[index]
+                result.isbn = isbn
+                results[index] = result
+            }
+        }
+        return results
+    }
+
+    private func isbnForWork(_ key: String) async -> String? {
+        guard let url = URL(string: "https://openlibrary.org\(key)/editions.json?limit=10") else { return nil }
+        guard let data = try? await Self.fetchData(from: url, using: session),
+              let root = try? JSONValue.object(data),
+              let editions = (root["entries"] as? [[String: Any]]) ?? (root["docs"] as? [[String: Any]]) else { return nil }
+        for edition in editions {
+            for field in ["isbn_13", "isbn_10"] {
+                if let candidate = JSONValue.strings(edition[field]).first,
+                   let normalized = ISBNValidator.normalize(candidate) {
+                    return normalized
+                }
+            }
+        }
+        return nil
+    }
+
+    /// Fetches with retries on transport errors and 429/5xx responses —
+    /// Open Library rate-limits anonymous clients aggressively.
+    private static func fetchData(from url: URL, using session: URLSession) async throws -> Data {
+        var lastError: Error = MetadataError.transport("Open Library returned an error.")
+        for attempt in 0..<5 {
+            var request = URLRequest(url: url)
+            request.timeoutInterval = 20
+            do {
+                let (data, response) = try await session.data(for: request)
+                if let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) {
+                    return data
+                }
+                lastError = MetadataError.transport("Open Library returned an error.")
+            } catch {
+                lastError = error
+            }
+            if attempt < 4 {
+                try? await Task.sleep(for: .seconds(2.5))
+            }
+        }
+        throw lastError
     }
 }

@@ -10,7 +10,7 @@ final class StubURLProtocol: URLProtocol {
 
     override func startLoading() {
         guard let url = request.url else { fail(); return }
-        guard let data = Self.stubs[url.host ?? ""] else { fail(); return }
+        guard let data = Self.stubs[url.absoluteString] ?? Self.stubs[url.host ?? ""] else { fail(); return }
         let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: [:])!
         stopLoading()
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)

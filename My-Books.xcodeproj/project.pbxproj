@@ -33,12 +33,20 @@
 		B0CC7DE0D85415BFB10982FE /* LibraryStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0717D96DB67241C1E0D9101B /* LibraryStatus.swift */; };
 		BCF92D7D66AC14818B54DAB2 /* BookMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1835680213BF02F0A961E08 /* BookMetadata.swift */; };
 		C280751A3C7AB801561DD53E /* MyBooksApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD47BDEC5DDD2CF2DB16A9 /* MyBooksApp.swift */; };
+		CA4169400E738FD51F86A406 /* AppReviewWalkthroughTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDB54E47E55251EF6C81AF3 /* AppReviewWalkthroughTests.swift */; };
 		DC36100391B746145AA51A50 /* ManualAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956B14DE1074D65603BDD51C /* ManualAddView.swift */; };
 		DFB26B1EC073E3902F8101F0 /* BookMetadataServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C47A2FB68B74A897E9B8C5B /* BookMetadataServiceTests.swift */; };
 		EC070E32B0F85FCE99BE2CBA /* ISBNValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B43734E968495011BFC357 /* ISBNValidator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		256E4B2F7A35F28600E6C71D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05B63A134E4381F465647F7D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FDAF8199183A2CF4E7E4EFF8;
+			remoteInfo = "My-Books";
+		};
 		D985238214E04FDCA44C1BD0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 05B63A134E4381F465647F7D /* Project object */;
@@ -62,12 +70,14 @@
 		41903448F81342CFC1A6ED5F /* AddBookConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookConfirmationView.swift; sourceTree = "<group>"; };
 		456B67405EB9E6FF82D69748 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4AE94B78A98AA9A8BB575075 /* GoogleBooksMetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleBooksMetadataService.swift; sourceTree = "<group>"; };
+		4EDB54E47E55251EF6C81AF3 /* AppReviewWalkthroughTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewWalkthroughTests.swift; sourceTree = "<group>"; };
 		698F3C25197ACB672D3C6254 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		72F5B0920B2412F97C3DAFE4 /* ScannerFullScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerFullScreenView.swift; sourceTree = "<group>"; };
 		8028B38CE6D08D3124CF89B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8048732A38F4D844E5750905 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		900E431D9219D725CF82ECD2 /* GoodreadsLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoodreadsLink.swift; sourceTree = "<group>"; };
 		956B14DE1074D65603BDD51C /* ManualAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualAddView.swift; sourceTree = "<group>"; };
+		A12730183A735E7D8D7CD9AC /* MyBooksUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MyBooksUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2BBA05A739980280D84DD10 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
 		A3C6824DC214C35259567C17 /* My-Books.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "My-Books.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9CA58BBAC1F057F52AE26FC /* ResearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchView.swift; sourceTree = "<group>"; };
@@ -89,6 +99,7 @@
 			children = (
 				A3C6824DC214C35259567C17 /* My-Books.app */,
 				0B9562A636AD35D9D9B858A3 /* MyBooksTests.xctest */,
+				A12730183A735E7D8D7CD9AC /* MyBooksUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,8 +109,17 @@
 			children = (
 				3AFE8BD52ACBF2BE63A3FCCF /* My-Books */,
 				7D715B05412001675E3555DB /* MyBooksTests */,
+				39EA58F8B7527857DDBC7950 /* MyBooksUITests */,
 				0263DFB40D8EB1C0E7B63FDE /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		39EA58F8B7527857DDBC7950 /* MyBooksUITests */ = {
+			isa = PBXGroup;
+			children = (
+				4EDB54E47E55251EF6C81AF3 /* AppReviewWalkthroughTests.swift */,
+			);
+			path = MyBooksUITests;
 			sourceTree = "<group>";
 		};
 		3AFE8BD52ACBF2BE63A3FCCF /* My-Books */ = {
@@ -181,6 +201,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8D6B8F75BF912ACF8C3AA399 /* MyBooksUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C18E9B7492D7CC74CC24F284 /* Build configuration list for PBXNativeTarget "MyBooksUITests" */;
+			buildPhases = (
+				3264E96213FC27F32E71E7C8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				01EDB3F796BEF203DC5881FB /* PBXTargetDependency */,
+			);
+			name = MyBooksUITests;
+			packageProductDependencies = (
+			);
+			productName = MyBooksUITests;
+			productReference = A12730183A735E7D8D7CD9AC /* MyBooksUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		B66B0686C933B8AA2E27395D /* MyBooksTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CBB5B8F3476AFA8A8FBC910D /* Build configuration list for PBXNativeTarget "MyBooksTests" */;
@@ -226,6 +264,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					8D6B8F75BF912ACF8C3AA399 = {
+						DevelopmentTeam = "";
+						TestTargetID = FDAF8199183A2CF4E7E4EFF8;
+					};
 					B66B0686C933B8AA2E27395D = {
 						DevelopmentTeam = "";
 					};
@@ -250,6 +292,7 @@
 			targets = (
 				FDAF8199183A2CF4E7E4EFF8 /* My-Books */,
 				B66B0686C933B8AA2E27395D /* MyBooksTests */,
+				8D6B8F75BF912ACF8C3AA399 /* MyBooksUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -296,6 +339,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3264E96213FC27F32E71E7C8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA4169400E738FD51F86A406 /* AppReviewWalkthroughTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FB1EB93F527B59F692A13BF1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -311,6 +362,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		01EDB3F796BEF203DC5881FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FDAF8199183A2CF4E7E4EFF8 /* My-Books */;
+			targetProxy = 256E4B2F7A35F28600E6C71D /* PBXContainerItemProxy */;
+		};
 		0F15220D7AC613B740FBFCA3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FDAF8199183A2CF4E7E4EFF8 /* My-Books */;
@@ -428,6 +484,40 @@
 			};
 			name = Debug;
 		};
+		6E457F6C9871102819D2FC7D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.platten.MyBooksUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.4;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "My-Books";
+			};
+			name = Release;
+		};
+		8310268E2A3B85C5EEBE85E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.platten.MyBooksUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.4;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "My-Books";
+			};
+			name = Debug;
+		};
 		900228C7F87988EC74D6E9F8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -529,6 +619,15 @@
 			buildConfigurations = (
 				900228C7F87988EC74D6E9F8 /* Debug */,
 				11624988F510F7D41C63368E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C18E9B7492D7CC74CC24F284 /* Build configuration list for PBXNativeTarget "MyBooksUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8310268E2A3B85C5EEBE85E2 /* Debug */,
+				6E457F6C9871102819D2FC7D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

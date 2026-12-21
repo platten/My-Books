@@ -1,7 +1,7 @@
 import Foundation
 
 struct BookMetadata: Sendable, Equatable {
-    let isbn: String
+    var isbn: String
     let title: String
     let author: String
     let coverURL: URL?

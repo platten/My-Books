@@ -43,3 +43,13 @@ targets:
     settings:
       base:
         SWIFT_VERSION: "6.4"
+  MyBooksUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MyBooksUITests
+    dependencies:
+      - target: My-Books
+    settings:
+      base:
+        SWIFT_VERSION: "6.4"

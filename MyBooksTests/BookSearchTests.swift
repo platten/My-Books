@@ -72,6 +72,35 @@ final class BookSearchTests: XCTestCase {
         XCTAssertEqual(results.first?.source, "Google Books")
     }
 
+    func testOpenLibrarySearchEnrichesMissingISBNFromEditions() async throws {
+        StubURLProtocol.stubs["openlibrary.org"] = """
+        {"numFound":1,"docs":[{"key":"/works/OL24831014W","title":"Breaking Free",
+          "authors":["Rachel Jeffs"],"first_publish_year":2015,"cover_i":12345}]}
+        """.data(using: .utf8)!
+        StubURLProtocol.stubs["https://openlibrary.org/works/OL24831014W/editions.json?limit=10"] = """
+        {"size":1,"entries":[{"isbn_13":["9781509464234"],"isbn_10":["1509464239"]}]}
+        """.data(using: .utf8)!
+        let results = try await OpenLibraryMetadataService(session: makeSession())
+            .search(title: "Breaking Free", author: "Rachel Jeffs")
+        XCTAssertEqual(results.count, 1)
+        XCTAssertEqual(results[0].isbn, "9781509464234")
+    }
+
+    func testCompositeSearchFallsBackWhenGoogleResultsHaveNoISBN() async throws {
+        StubURLProtocol.stubs["www.googleapis.com"] = """
+        {"items":[{"volumeInfo":{"title":"Breaking Free","authors":["Rachel Jeffs"],
+          "publishedDate":"2015-01-01"}}]}
+        """.data(using: .utf8)!
+        StubURLProtocol.stubs["openlibrary.org"] = Self.openLibrarySearchJSON
+        let service = CompositeMetadataService(
+            primary: OpenLibraryMetadataService(session: makeSession()),
+            fallback: GoogleBooksMetadataService(session: makeSession())
+        )
+        let results = try await service.search(title: "Breaking Free", author: "Rachel Jeffs")
+        XCTAssertEqual(results.first?.source, "Open Library")
+        XCTAssertEqual(results.first?.isbn, "9780441172719")
+    }
+
     func testCompositeSearchFallsBackToOpenLibrary() async throws {
         StubURLProtocol.stubs["www.googleapis.com"] = "{\"totalItems\":0}".data(using: .utf8)!
         StubURLProtocol.stubs["openlibrary.org"] = Self.openLibrarySearchJSON

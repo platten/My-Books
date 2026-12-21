@@ -167,10 +167,21 @@ struct ManualAddView: View {
         phase = .searching
         Task {
             do {
-                let results = try await metadataService.search(
+                var results = try await metadataService.search(
                     title: title,
                     author: author.isEmpty ? nil : author
                 )
+                // Enrichment of ISBNs can fail transiently under rate
+                // limiting; one retry usually lands it.
+                if !results.isEmpty, results.allSatisfy({ $0.isbn.isEmpty }) {
+                    try? await Task.sleep(for: .seconds(2))
+                    if let retried = try? await metadataService.search(
+                        title: title,
+                        author: author.isEmpty ? nil : author
+                    ), retried.contains(where: { !$0.isbn.isEmpty }) {
+                        results = retried
+                    }
+                }
                 phase = .results(results)
             } catch {
                 phase = .error((error as? LocalizedError)?.errorDescription

@@ -73,8 +73,8 @@ struct ScannerFullScreenView: View {
                 VStack {
                     Spacer()
                     Button("Simulate scan (debug)") {
-                        if status == nil { onResearched("9780441172719") }
-                        scannedISBN = "9780441172719"
+                        if status == nil { onResearched("9780062670533") }
+                        scannedISBN = "9780062670533"
                     }
                     .buttonStyle(.glass)
                     .padding(.bottom, 110)
