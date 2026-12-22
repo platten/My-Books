@@ -10,6 +10,12 @@ struct ScannerFullScreenView: View {
     @State private var scannedISBN: String?
     @State private var permissionDenied = false
 
+    /// Shown only when UI tests launch the app with the flag set, so
+    /// Release builds used for screenshots never show it.
+    static var simulationEnabled: Bool {
+        ProcessInfo.processInfo.environment["MYBOOKS_SIMULATE_SCAN"] == "1"
+    }
+
     var body: some View {
         Group {
             if let scannedISBN {
@@ -69,17 +75,17 @@ struct ScannerFullScreenView: View {
                         .buttonStyle(.glass)
                         .padding(.bottom, 36)
                 }
-                #if DEBUG
-                VStack {
-                    Spacer()
-                    Button("Simulate scan (debug)") {
-                        if status == nil { onResearched("9780062670533") }
-                        scannedISBN = "9780062670533"
+                if Self.simulationEnabled {
+                    VStack {
+                        Spacer()
+                        Button("Simulate scan (debug)") {
+                            if status == nil { onResearched("9780062670533") }
+                            scannedISBN = "9780062670533"
+                        }
+                        .buttonStyle(.glass)
+                        .padding(.bottom, 110)
                     }
-                    .buttonStyle(.glass)
-                    .padding(.bottom, 110)
                 }
-                #endif
             }
         }
     }

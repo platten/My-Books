@@ -10,6 +10,7 @@ final class AppReviewWalkthroughTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["MYBOOKS_SIMULATE_SCAN"] = "1"
         app.launch()
     }
 

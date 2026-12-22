@@ -37,6 +37,7 @@
 		DC36100391B746145AA51A50 /* ManualAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956B14DE1074D65603BDD51C /* ManualAddView.swift */; };
 		DFB26B1EC073E3902F8101F0 /* BookMetadataServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C47A2FB68B74A897E9B8C5B /* BookMetadataServiceTests.swift */; };
 		EC070E32B0F85FCE99BE2CBA /* ISBNValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B43734E968495011BFC357 /* ISBNValidator.swift */; };
+		FB8A0119B4FB681263DA0295 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9592155A9A235AE77917DC /* ScreenshotTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -71,6 +72,7 @@
 		456B67405EB9E6FF82D69748 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4AE94B78A98AA9A8BB575075 /* GoogleBooksMetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleBooksMetadataService.swift; sourceTree = "<group>"; };
 		4EDB54E47E55251EF6C81AF3 /* AppReviewWalkthroughTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewWalkthroughTests.swift; sourceTree = "<group>"; };
+		5A9592155A9A235AE77917DC /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		698F3C25197ACB672D3C6254 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		72F5B0920B2412F97C3DAFE4 /* ScannerFullScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerFullScreenView.swift; sourceTree = "<group>"; };
 		8028B38CE6D08D3124CF89B7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -119,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				4EDB54E47E55251EF6C81AF3 /* AppReviewWalkthroughTests.swift */,
+				5A9592155A9A235AE77917DC /* ScreenshotTests.swift */,
 			);
 			path = MyBooksUITests;
 			sourceTree = "<group>";
@@ -346,6 +349,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CA4169400E738FD51F86A406 /* AppReviewWalkthroughTests.swift in Sources */,
+				FB8A0119B4FB681263DA0295 /* ScreenshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -390,6 +394,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.platten.my-books";
 				SDKROOT = iphoneos;
+				SWIFT_ENABLE_TESTABILITY = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -429,7 +434,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -557,7 +562,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

@@ -7,7 +7,7 @@ settings:
   base:
     SWIFT_VERSION: "6.4"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     DEVELOPMENT_TEAM: ""
     CODE_SIGNING_ALLOWED: NO
 targets:
@@ -18,6 +18,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.platten.my-books
         CODE_SIGN_ENTITLEMENTS: My-Books/My-Books.entitlements
+      configs:
+        Release:
+          SWIFT_ENABLE_TESTABILITY: YES
     sources:
       - path: My-Books
     info:

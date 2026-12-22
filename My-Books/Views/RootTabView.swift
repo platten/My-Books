@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum RootTab: Hashable {
+enum RootTab: Hashable, CaseIterable {
     case owned
     case interested
     case research
@@ -20,6 +20,14 @@ enum RootTab: Hashable {
         case .research: return "magnifyingglass"
         }
     }
+
+    var libraryStatus: LibraryStatus? {
+        switch self {
+        case .owned: return .owned
+        case .interested: return .interested
+        case .research: return nil
+        }
+    }
 }
 
 struct RootTabView: View {
@@ -30,20 +38,21 @@ struct RootTabView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            TabView(selection: $selectedTab) {
-                Tab("Owned", systemImage: "books.vertical", value: .owned) {
-                    BookListView(status: .owned)
-                }
-                Tab("Interested in", systemImage: "bookmark", value: .interested) {
-                    BookListView(status: .interested)
-                }
-                Tab("Research", systemImage: "magnifyingglass", value: .research) {
-                    ResearchView(
-                        lastResearchedISBN: lastResearchedISBN,
-                        onReopen: { reopen = ResearchedISBN(value: $0) }
-                    )
-                }
+            // The system TabView's selection binding did not reliably
+            // write back in this iOS 27 setup (the scanner always
+            // opened for Owned), so the tab is driven by plain @State.
+            switch selectedTab {
+            case .owned:
+                BookListView(status: .owned)
+            case .interested:
+                BookListView(status: .interested)
+            case .research:
+                ResearchView(
+                    lastResearchedISBN: lastResearchedISBN,
+                    onReopen: { reopen = ResearchedISBN(value: $0) }
+                )
             }
+
             Button {
                 showScanner = true
             } label: {
@@ -54,6 +63,10 @@ struct RootTabView: View {
             .buttonStyle(.glassProminent)
             .padding(.bottom, 92)
             .accessibilityLabel("Scan a book")
+
+            tabBar
+                .padding(.bottom, 10)
+                .padding(.horizontal, 16)
         }
         .fullScreenCover(isPresented: $showScanner) {
             ScannerFullScreenView(
@@ -68,20 +81,34 @@ struct RootTabView: View {
             ResearchDetailView(isbn: item.value)
         }
     }
+
+    private var tabBar: some View {
+        HStack(spacing: 4) {
+            ForEach(RootTab.allCases, id: \.self) { tab in
+                Button {
+                    selectedTab = tab
+                } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: tab.symbol)
+                        Text(tab.title)
+                            .font(.caption)
+                    }
+                    .foregroundStyle(selectedTab == tab ? Color.accentColor : .primary)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(
+                        Capsule()
+                            .fill(selectedTab == tab ? Color.secondary.opacity(0.15) : Color.clear)
+                    )
+                }
+            }
+        }
+        .padding(6)
+        .glassEffect()
+    }
 }
 
 private struct ResearchedISBN: Identifiable {
     let value: String
     var id: String { value }
 }
-
-private extension RootTab {
-    var libraryStatus: LibraryStatus? {
-        switch self {
-        case .owned: return .owned
-        case .interested: return .interested
-        case .research: return nil
-        }
-    }
-}
-
